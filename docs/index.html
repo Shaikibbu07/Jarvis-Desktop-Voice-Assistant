@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jarvis Desktop Voice Assistant — Interactive Showcase</title>
+  <style>
+    :root { --bg: #050a14; --card: #0f172a; --border: rgba(56,189,248,0.22); --text: #f1f5f9; --muted: #94a3b8; --cyan: #38bdf8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: radial-gradient(circle at top, #0c2240 0%, var(--bg) 60%); color: var(--text); padding: 36px 20px; }
+    .wrap { max-width: 1020px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; border-bottom: 1px solid var(--border); padding-bottom: 18px; }
+    h1 { font-size: 1.85rem; }
+    .sub { color: var(--muted); margin-top: 6px; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; background: #0284c7; color: #fff; border: none; cursor: pointer; }
+    .btn-ghost { background: rgba(255,255,255,0.06); border: 1px solid var(--border); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 22px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .card h2 { font-size: 1.1rem; margin-bottom: 12px; color: var(--cyan); }
+    .cmd-btn { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background: rgba(56,189,248,0.1); color: var(--text); cursor: pointer; font-size: 0.85rem; }
+    .terminal { background: #020617; border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-family: monospace; font-size: 0.88rem; min-height: 130px; margin-top: 12px; color: #a5f3fc; line-height: 1.5; }
+    img.preview { width: 100%; border-radius: 10px; border: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>🎙️ Jarvis Desktop Voice Assistant</h1>
+        <p class="sub">Python speech-recognition &amp; desktop automation assistant</p>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a class="btn btn-ghost" href="https://shaikibbu07.github.io/portfolio/">Portfolio</a>
+        <a class="btn" href="https://github.com/Shaikibbu07/Jarvis-Desktop-Voice-Assistant">View Source →</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Voice Command Simulator</h2>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:12px;">Click a sample voice prompt or type your own command to preview Jarvis responses:</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="cmd-btn" onclick="runCmd('what time is it')">"What time is it?"</button>
+          <button class="cmd-btn" onclick="runCmd('wikipedia python')">"Wikipedia Python"</button>
+          <button class="cmd-btn" onclick="runCmd('open youtube')">"Open YouTube"</button>
+          <button class="cmd-btn" onclick="runCmd('play music')">"Play music"</button>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <input id="cmdIn" type="text" placeholder="Type a voice command..." style="flex:1; padding:9px 12px; border-radius:8px; border:1px solid var(--border); background:#020617; color:#fff;" />
+          <button class="btn" onclick="runCmd(document.getElementById('cmdIn').value)">Run</button>
+        </div>
+        <div id="term" class="terminal">[JARVIS READY] Listening for desktop commands...</div>
+      </div>
+
+      <div class="card">
+        <h2>Desktop Assistant Preview</h2>
+        <img class="preview" src="images/ss.png" alt="Jarvis UI Screenshot" />
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Supported Capabilities</h2>
+      <p style="color:var(--muted); line-height:1.6;">
+        Speech-to-text command recognition, Wikipedia summary lookup, local application &amp; browser launching, Google search automation, date/time announcements, and media playback built in Python.
+      </p>
+    </div>
+  </div>
+  <script>
+    function runCmd(raw) {
+      const c = (raw || '').trim().toLowerCase();
+      const term = document.getElementById('term');
+      if (!c) return;
+      let reply = 'Command parsed: "' + raw + '". Executing desktop handler via Jarvis core.';
+      if (c.includes('time')) reply = 'The current local time is ' + new Date().toLocaleTimeString() + '.';
+      else if (c.includes('date')) reply = 'Today is ' + new Date().toDateString() + '.';
+      else if (c.includes('wikipedia')) reply = 'Querying Wikipedia API for summary... Spoken response queued via pyttsx3.';
+      else if (c.includes('youtube')) reply = 'Launching https://youtube.com in default system browser...';
+      else if (c.includes('music')) reply = 'Scanning local music directory and starting media playback...';
+      term.innerText = '> User: ' + raw + '\n[Jarvis]: ' + reply;
+    }
+  </script>
+</body>
+</html>
